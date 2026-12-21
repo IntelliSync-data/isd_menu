@@ -21,22 +21,22 @@ class UserMenuConfig(models.Model):
         """Override to clear menu cache when configuration changes"""
         result = super().write(vals)
         # Clear menu cache for affected users
-        self.env['ir.ui.menu'].clear_caches()
+        self.env.registry.clear_cache()
         return result
 
-    @api.model
+    @api.model_create_multi
     def create(self, vals_list):
         """Override to clear menu cache when creating configuration"""
         result = super().create(vals_list)
         # Clear menu cache
-        self.env['ir.ui.menu'].clear_caches()
+        self.env.registry.clear_cache()
         return result
 
     def unlink(self):
         """Override to clear menu cache when deleting configuration"""
         result = super().unlink()
         # Clear menu cache
-        self.env['ir.ui.menu'].clear_caches()
+        self.env.registry.clear_cache()
         return result
 
     @api.model

@@ -12,7 +12,7 @@ class ResUsers(models.Model):
         string='Menu Configuration'
     )
 
-    @api.model
+    @api.model_create_multi
     def create(self, vals_list):
         """Override to auto-initialize menu config for new users"""
         users = super().create(vals_list)
@@ -72,9 +72,7 @@ class ResUsers(models.Model):
         """Refresh menu settings by clearing cache and reloading"""
         self.ensure_one()
         # Clear all menu-related caches
-        self.env['ir.ui.menu'].clear_caches()
-        self.env['user.menu.config'].clear_caches()
-        self.clear_caches()
+        self.env.registry.clear_cache()
 
         return {
             'type': 'ir.actions.client',
