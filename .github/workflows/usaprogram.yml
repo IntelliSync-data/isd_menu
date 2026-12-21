@@ -45,7 +45,9 @@ jobs:
             fi
             # Make sure Odoo looks there
             if ! grep -E "^addons_path *=" /odoo.conf | tr ',' '\n' | sed 's/^addons_path *= *//; s/ *$//' | grep -qx "$ADDONS_DIR"; then
-              sed -i "s#^\(addons_path *=.*\)\$#\1,$ADDONS_DIR#" /odoo.conf
+              # /odoo.conf is ubuntu's but / is not: edit through a temp file in $HOME
+              sed "s#^\(addons_path *=.*\)\$#\1,$ADDONS_DIR#" /odoo.conf > ~/odoo.conf.new
+              cat ~/odoo.conf.new > /odoo.conf && rm ~/odoo.conf.new
               echo "Added $ADDONS_DIR to addons_path"
             fi
             grep "^addons_path" /odoo.conf
