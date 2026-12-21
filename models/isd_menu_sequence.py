@@ -16,9 +16,10 @@ class IsdMenuSequence(models.Model):
     )
     sequence = fields.Integer('Sequence', default=10)
 
-    _sql_constraints = [
-        ('unique_menu', 'UNIQUE(menu_id)', 'Each menu can only have one custom sequence.'),
-    ]
+    _unique_menu = models.Constraint(
+        'UNIQUE(menu_id)',
+        'Each menu can only have one custom sequence.',
+    )
 
     @api.model
     def save_current_order(self):

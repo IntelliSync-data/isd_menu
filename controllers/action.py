@@ -3,6 +3,7 @@
 import logging
 
 from odoo import _
+from odoo import http
 from odoo.http import request
 
 from odoo.addons.web.controllers.action import Action
@@ -16,6 +17,7 @@ class IsdMenuAction(Action):
     so this is the single place that can turn a hidden menu into a closed door.
     """
 
+    @http.route()
     def load(self, action_id, context=None):
         action = super().load(action_id, context=context)
 

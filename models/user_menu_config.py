@@ -12,9 +12,10 @@ class UserMenuConfig(models.Model):
     menu_id = fields.Many2one('ir.ui.menu', string='Menu', required=True, ondelete='cascade', index=True)
     show_menu = fields.Boolean(string='Show Menu', default=True)
 
-    _sql_constraints = [
-        ('user_menu_unique', 'unique(user_id, menu_id)', _('Menu configuration must be unique per user!'))
-    ]
+    _user_menu_unique = models.Constraint(
+        'unique(user_id, menu_id)',
+        lambda env, diagnostics: env._('Menu configuration must be unique per user!'),
+    )
 
     def write(self, vals):
         """Override to clear menu cache when configuration changes"""
